@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics & Transport Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body {
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        .navbar-nav .nav-link {
+    
+   
+    color: white;
+    transition: color 0.3s;
+}
+        .navbar {
+            background: rgba(0, 0, 0, 0.7);
+        }
+        .hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        .features .card {
+            transition: transform 0.3s;
+        }
+        .features .card:hover {
+            transform: scale(1.05);
+        }
+        .footer {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px 0;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .carousel-inner img {
+            height: 600px;
+            width: 100%;
+            object-fit: contain;
+        }
+
+         /* Typing animation styles */
+        .typing-container {
+            text-align: center;
+            font-size: 40px; /* Increased font size */
+            font-weight: bold;
+            margin-top: 20px;
+            background-image: linear-gradient(90deg, #ff5733, #ffc300, #33ff57, #3380ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: colorShift 3s infinite alternate, typing 5s steps(50) infinite, blink 0.9s infinite;
+            white-space: nowrap;
+            border-right: 3px solid #2a5298;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Color animation */
+        @keyframes colorShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+
+        /* Hero Section Styling */
+        .hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1.5s ease-in-out forwards;
+        }
+
+        /* Animated Heading */
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            background-image: linear-gradient(45deg, #ff5733, #ffc300, #33ff57, #3380ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideIn 1.5s ease-in-out forwards;
+        }
+
+        /* Subheading Animation */
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0;
+            animation: fadeInText 2s ease-in-out forwards 1s;
+        }
+
+        /* Animated Button */
+        .btn-lg {
+            font-size: 1.2rem;
+            padding: 10px 25px;
+            border-radius: 8px;
+            transition: all 0.3s ease-in-out;
+            animation: bounce 2s infinite alternate;
+        }
+
+        /* Button Hover Effect */
+        .btn-lg:hover {
+            background-color: #ff5733;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Fade-in Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Slide-in Animation */
+        @keyframes slideIn {
+            from { transform: translateX(-50px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* Text Fade-in Animation */
+        @keyframes fadeInText {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Button Bounce Animation */
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-5px); }
+        }
+        
+          /* Features Section Styling */
+          #features {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 2.5s ease-in-out forwards;
+        }
+
+        /* Animated Heading */
+        #features h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background-image: linear-gradient(45deg, #ff5733, #ffc300, #33ff57, #3380ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: slideDown 1.5s ease-in-out forwards;
+        }
+
+        /* Card Animation */
+        .features .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        /* Card Hover Effect */
+        .features .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Card Image */
+        .features .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+        }
+
+        /* Card Content */
+        .features .card .card-body {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .features .card h5 {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .features .card p {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        /* Animating Cards Individually */
+        .features .col-md-4:nth-child(1) .card {
+            animation: slideInLeft 1.5s ease-in-out forwards 0.5s;
+        }
+
+        .features .col-md-4:nth-child(2) .card {
+            animation: fadeIn 1.5s ease-in-out forwards 0.8s;
+        }
+
+        .features .col-md-4:nth-child(3) .card {
+            animation: slideInRight 1.5s ease-in-out forwards 1.1s;
+        }
+
+        /* Keyframes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Logistics & Transport</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="adminlogin.html">Admim Login</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="features.html">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="typing-container">
+        IoT-Based Smart Logistics and Transportation Management System
+    </div>
+
+    <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="images/img11.jpg" class="d-block w-100" alt="Slide 1">
+            </div>
+            <div class="carousel-item">
+                <img src="images/img12.jpg" class="d-block w-100" alt="Slide 2">
+            </div>
+            <div class="carousel-item">
+                <img src="images/img10.jpg" class="d-block w-100" alt="Slide 3">
+            </div>
+            <div class="carousel-item">
+                <img src="images/img9.jpg" class="d-block w-100" alt="Slide 3">
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <div class="hero">
+        <div>
+            <h1>Welcome to Logistics & Transport Management</h1>
+            <p class="lead">Track, manage, and optimize your logistics operations seamlessly.</p>
+            <a href="adminlogin.html" class="btn btn-light btn-lg">Go to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="container mt-5" id="features">
+        <h2 class="text-center mb-4">Why Choose Us?</h2>
+        <div class="row features">
+            <div class="col-md-4">
+                <div class="card text-dark">
+                    <img src="images/img6.jpg" alt="Real-Time Tracking">
+                    <div class="card-body">
+                        <h5>Real-Time Tracking</h5>
+                        <p>Monitor your fleet's location in real-time for better efficiency.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-dark">
+                    <img src="images/img7.jpg" alt="Automated Check-Ins">
+                    <div class="card-body">
+                        <h5>Automated Check-Ins</h5>
+                        <p>Seamless vehicle check-in and check-out system to save time.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-dark">
+                    <img src="images/img8.jpg" alt="Data Analytics">
+                    <div class="card-body">
+                        <h5>Data Analytics</h5>
+                        <p>Get insights and reports for data-driven decision-making.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <p>&copy; 2025 Logistics & Transport Management. All Rights Reserved.</p>
+        
+    </footer>
+</body>
+</html>

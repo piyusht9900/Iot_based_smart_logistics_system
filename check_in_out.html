@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFID Logs</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+        table {
+            width: 80%;
+            margin: auto;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .btn-delete {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .btn-delete:hover {
+            background-color: darkred;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>RFID Check-In & Check-Out Logs</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>RFID UID</th>
+                <th>Status</th>
+                <th>Timestamp</th>
+                <th>Action</th> <!-- New Action Column -->
+            </tr>
+        </thead>
+        <tbody id="rfidTableBody">
+            <!-- Example row with delete button -->
+            <tr>
+                <td>12345678</td>
+                <td>Check-In</td>
+                <td>2025-04-25 10:30:00</td>
+                <td><button class="btn-delete" onclick="deleteEntry(this)">Delete</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script type="module" src="script.js"></script>
+    <script>
+        // Example delete handler (you should replace this with actual DB deletion logic)
+        function deleteEntry(button) {
+            if (confirm("Are you sure you want to delete this entry?")) {
+                const row = button.closest("tr");
+                row.remove();
+                // Add database deletion logic here
+            }
+        }
+    </script>
+
+</body>
+</html>
